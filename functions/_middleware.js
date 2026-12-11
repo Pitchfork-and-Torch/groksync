@@ -17,7 +17,13 @@ const PUBLIC_EXACT = new Set([
 function isPublicPath(pathname) {
   if (PUBLIC_EXACT.has(pathname)) return true;
   if (pathname.startsWith("/public/")) return true;
-  if (pathname === "/css/tokens.css" || pathname === "/css/app.css") return true;
+  if (
+    pathname === "/css/tokens.css" ||
+    pathname === "/css/app.css" ||
+    pathname === "/css/ascii-magic.css"
+  ) {
+    return true;
+  }
   return false;
 }
 

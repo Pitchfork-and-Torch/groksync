@@ -1,4 +1,4 @@
-import { cleanContext, json, parseBoard } from "../_lib.js";
+import { cleanContext, json, normalizeDeviceId, parseBoard } from "../_lib.js";
 
 export async function onRequestPost(context) {
   const kv = context.env.BOARD;
@@ -11,6 +11,7 @@ export async function onRequestPost(context) {
   }
   const prev = parseBoard(await kv.get("board"));
   prev.context = cleanContext(body);
+  prev.source_host = normalizeDeviceId(prev.source_host);
   prev.updated_at = new Date().toISOString();
   await kv.put("board", JSON.stringify(prev));
   return json({ ok: true, context: prev.context });

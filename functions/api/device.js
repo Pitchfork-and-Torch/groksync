@@ -20,6 +20,7 @@ export async function onRequestPost(context) {
     note: cap(body.note, 240),
     last_seen: now,
   };
+  board.source_host = normalizeDeviceId(board.source_host);
   board.updated_at = now;
   await kv.put("board", JSON.stringify(board));
   return json({ ok: true, device: board.devices[id] });

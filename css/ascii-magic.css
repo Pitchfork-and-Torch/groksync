@@ -35,7 +35,7 @@
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(7, 16, 22, 0.35), rgba(7, 16, 22, 0.82)),
-    url("/ascii/gate-texture.png") center / cover no-repeat;
+    url("/public/ascii/gate-texture.png") center / cover no-repeat;
   opacity: 0.55;
 }
 

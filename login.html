@@ -21,7 +21,7 @@
         <label for="password">Password</label>
         <input id="password" name="password" type="password" required autocomplete="current-password" />
         <button class="primary" type="submit">Unlock</button>
-        <p class="err" id="err" hidden></p>
+        <p class="err" id="err" role="alert" hidden></p>
       </form>
     </main>
     <script>
@@ -30,18 +30,26 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         err.hidden = true;
-        const password = document.getElementById("password").value;
-        const res = await fetch("/api/login", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ password }),
-        });
-        if (!res.ok) {
+        const input = document.getElementById("password");
+        input.removeAttribute("aria-invalid");
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ password: input.value }),
+          });
+          if (!res.ok) {
+            err.hidden = false;
+            err.textContent = "Wrong password.";
+            input.setAttribute("aria-invalid", "true");
+            input.setAttribute("aria-describedby", "err");
+            return;
+          }
+          location.href = "/";
+        } catch {
           err.hidden = false;
-          err.textContent = "Wrong password.";
-          return;
+          err.textContent = "Could not reach the board.";
         }
-        location.href = "/";
       });
     </script>
   </body>

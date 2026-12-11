@@ -123,13 +123,22 @@ document.getElementById("stamps").addEventListener("click", async (e) => {
   const btn = e.target.closest("[data-device]");
   if (!btn) return;
   const id = btn.getAttribute("data-device");
-  const note = window.prompt("Short note for this device (optional)", "") || "";
-  const res = await fetch("/api/device", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ id, label: btn.textContent, note }),
-  });
-  if (res.ok) load();
+  const note = window.prompt("Short note for this device (optional)", "");
+  if (note === null) return;
+  try {
+    const res = await fetch("/api/device", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, label: (btn.textContent || "").trim(), note }),
+    });
+    if (!res.ok) {
+      document.getElementById("updated").textContent = "Could not stamp this device.";
+      return;
+    }
+    await load();
+  } catch (err) {
+    document.getElementById("updated").textContent = String(err);
+  }
 });
 
 load().catch((e) => {

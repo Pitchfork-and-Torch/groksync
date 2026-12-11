@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the current GrokSync context packet (Cut B)."""
+"""Print the current GrokSync continue packet."""
 from __future__ import annotations
 
 import json

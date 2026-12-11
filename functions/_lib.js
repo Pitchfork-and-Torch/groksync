@@ -101,7 +101,7 @@ export function cleanContext(raw, now = new Date().toISOString()) {
   const project = cap(raw.project, 80).replace(/[\\/]/g, "-");
   const ctx = {
     updated_at: now,
-    source_device: cap(raw.source_device, 24) || null,
+    source_device: normalizeDeviceId(raw.source_device),
     project,
     branch: cap(raw.branch, 80),
     claim: cap(raw.claim, 40),
@@ -242,7 +242,7 @@ export function redactBoard(raw) {
     const c = prev.context;
     out.context = {
       updated_at: cap(c.updated_at, 40) || null,
-      source_device: cap(c.source_device, 24) || null,
+      source_device: normalizeDeviceId(c.source_device),
       project: cap(c.project, 80).replace(/[\\/]/g, "-"),
       branch: cap(c.branch, 80),
       claim: cap(c.claim, 40),

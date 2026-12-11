@@ -121,6 +121,20 @@ function testRedactBoard() {
   assert.ok(out.context.files.includes("proj/a.js"));
 }
 
+function testSourceDevice() {
+  const leaked = cleanContext({ project: "x", source_device: "DESKTOP-LEAK" }, "now");
+  assert.equal(leaked.source_device, null);
+  const phone = cleanContext({ project: "x", source_device: "iPhone" }, "now");
+  assert.equal(phone.source_device, "phone");
+  const out = redactBoard({
+    updated_at: "stamp",
+    source_host: "HOST-NAME",
+    context: { project: "p", source_device: "HOST-NAME" },
+  });
+  assert.equal(out.context.source_device, null);
+  assert.equal(out.source_host, null);
+}
+
 function testCleanContextEnc() {
   const ctx = cleanContext(
     { project: "x", note: "secret", next: "n", files: ["a.js"], enc: { v: 1, ct: "x" } },
@@ -169,7 +183,13 @@ function testWritePaths() {
   assert.equal(WRITE_API_PATHS.has("/api/login"), false);
   const mw = readFileSync(join(root, "functions", "_middleware.js"), "utf8");
   assert.ok(mw.includes("WRITE_API_PATHS.has(path)"));
+  assert.ok(mw.includes("/css/ascii-magic.css"));
+  const device = readFileSync(join(root, "functions", "api", "device.js"), "utf8");
+  const contextApi = readFileSync(join(root, "functions", "api", "context.js"), "utf8");
   const handoff = readFileSync(join(root, "functions", "api", "handoff.js"), "utf8");
+  assert.ok(device.includes("normalizeDeviceId(board.source_host)"));
+  assert.ok(contextApi.includes("normalizeDeviceId(prev.source_host)"));
+  assert.ok(handoff.includes("normalizeDeviceId(board.source_host)"));
   assert.equal(handoff.includes("grok-bot"), false);
 }
 
@@ -202,6 +222,7 @@ testMergeIgnoresSnapshotContext();
 testMergeEmptyListsWin();
 testMergeKeepsListsWhenOmitted();
 testRedactBoard();
+testSourceDevice();
 testCleanContextEnc();
 testParseBoard();
 testQuietHost();

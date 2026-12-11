@@ -136,7 +136,7 @@ def main() -> None:
                     {
                         "protocolVersion": "2024-11-05",
                         "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "groksync", "version": "1.0.0"},
+                        "serverInfo": {"name": "groksync", "version": "1.3.1"},
                     },
                 )
             elif method == "tools/list":

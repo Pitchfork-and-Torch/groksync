@@ -1,8 +1,8 @@
 # GrokSync v2: premium surface
 
-**Status:** S1 landing + S2 board Continue card + S3 hub listing.
+**Status:** S1 landing + S2 board Continue card + S3 public listing.
 **Name:** GrokSync
-**Public site:** 1.3.0 website-only (no installer). Packet file download on the board. 1.3.0 drops computer names. The publisher label is a device class.
+**Public site:** 1.3.1 website-only (no installer). Packet file download on the board. The publisher label is a device class. Computer names are dropped.
 
 ## Problem
 
@@ -18,15 +18,11 @@ The public site reads as a product, not a README. Self-hosters get MIT code and 
 | --- | --- | --- |
 | S1 Landing | Premium marketing IA: hero, product mock, bento, how, FAQ, sticky CTA | yes |
 | S2 Board UI | Same tokens/motion on the self-host board Continue card | yes (light) |
-| S3 Hub | First-class Paths + Hive card | yes (refresh still) |
+| S3 Listing | Public project listing card | yes (listing refresh still open) |
 
 ## Non-goals
 
 - Public hosted accounts
-- Revealing any operator instance
+- Revealing any private instance
 - Windows exe or other installers. The product is a website you host.
 - Effect soup (ASCII stays one signature: phosphor desk scene + gate texture on the packet)
-
-## Skills
-
-premium-web-design, premium-marketing-site-ux, premium-layout-systems, premium-ui-surfaces, premium-ui-motion, premium-ui-a11y, fontshare-priority, ascii-magic, site-upgrade-seo-aeo-cf, fleet-visitor-counter, add-project-to-jonbailey-hub.

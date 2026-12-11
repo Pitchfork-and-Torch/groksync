@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -29,11 +28,7 @@ def check(project: str) -> int:
         print("no local mapper for project", project)
         return 0
     path = os.path.expanduser(str(rel))
-    desk = HOME / ".grok" / "desk" / "desk.py"
-    if desk.is_file():
-        r = subprocess.run([sys.executable, str(desk), "check", path])
-        return int(r.returncode)
-    print("local path", path, "(no desk CLI on this machine)")
+    print("local path", path)
     return 0
 
 

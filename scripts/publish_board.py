@@ -78,24 +78,26 @@ def build() -> dict:
             s["cwd"] = slug_path(str(s["cwd"]))
     for c in claims:
         if isinstance(c, dict) and c.get("paths"):
-            c["paths"] = [slug_path(str(x)) for x in c["paths"]]
+            c["paths"] = [s for s in (slug_path(str(x)) for x in c["paths"]) if s]
     device = (os.environ.get("GROKSYNC_DEVICE") or "pc").strip().lower()
     device = {"iphone": "phone", "ios": "phone"}.get(device, device)
     if device not in {"pc", "mac", "phone", "agent"}:
         device = "pc"
+    labels = {"pc": "PC", "mac": "Mac", "phone": "Phone", "agent": "Agent"}
+    seen = utcnow()
     return {
-        "updated_at": utcnow(),
+        "updated_at": seen,
         "source_host": device,
         "pickup": pickup[:12],
         "sessions": sessions[:20],
         "claims": claims[:20],
         "journal": journal[-12:],
         "devices": {
-            "pc": {
-                "id": "pc",
-                "label": "PC",
+            device: {
+                "id": device,
+                "label": labels[device],
                 "note": "snapshot",
-                "last_seen": utcnow(),
+                "last_seen": seen,
             }
         },
     }
@@ -112,7 +114,7 @@ def post(board: dict) -> None:
         headers={
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json",
-            "User-Agent": "GrokSync/0.1",
+            "User-Agent": "GrokSync/1.3.1",
         },
     )
     with urllib.request.urlopen(req, timeout=30, context=ssl.create_default_context()) as r:
