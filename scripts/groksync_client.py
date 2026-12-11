@@ -42,7 +42,7 @@ def request(method: str, path: str, body: dict | None = None) -> dict:
             "Authorization": "Bearer " + token(),
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "GrokSync/1.0",
+            "User-Agent": "GrokSync/1.3.1",
         },
     )
     try:

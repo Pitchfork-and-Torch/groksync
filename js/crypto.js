@@ -14,13 +14,19 @@ function unb64(s) {
   return out;
 }
 
-async function deriveKey(pass, salt) {
+function kdfIterations(raw) {
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1 || n > 2000000) return ENC_ITER;
+  return n;
+}
+
+async function deriveKey(pass, salt, iterations) {
   const enc = new TextEncoder();
   const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, [
     "deriveKey",
   ]);
   return crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt, iterations: ENC_ITER, hash: "SHA-256" },
+    { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
     base,
     { name: "AES-GCM", length: 256 },
     false,
@@ -31,7 +37,7 @@ async function deriveKey(pass, salt) {
 export async function encryptSecret(pass, obj) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveKey(pass, salt);
+  const key = await deriveKey(pass, salt, ENC_ITER);
   const pt = new TextEncoder().encode(JSON.stringify(obj));
   const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, pt);
   return {
@@ -49,7 +55,7 @@ export async function decryptSecret(pass, enc) {
   if (!enc || enc.v !== 1) throw new Error("bad enc");
   const salt = unb64(enc.salt);
   const iv = unb64(enc.iv);
-  const key = await deriveKey(pass, salt);
+  const key = await deriveKey(pass, salt, kdfIterations(enc.iter));
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, unb64(enc.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }

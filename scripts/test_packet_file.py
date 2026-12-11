@@ -11,9 +11,9 @@ llms = (root / "site" / "llms.txt").read_text(encoding="utf-8")
 assert 'id="packet-file"' in app
 assert "groksync-packet.json" in app
 assert "jonbailey" not in app.lower()
-assert '"softwareVersion": "1.3.0"' in site
-assert "og.jpg?v=1.3.0" in site
-assert "Version: 1.3.0" in llms
+assert '"softwareVersion": "1.3.1"' in site
+assert "og.jpg?v=1.3.1" in site
+assert "Version: 1.3.1" in llms
 
 # llms.txt is marketing. No personal host, vendor stack, or secret env names.
 llms_l = llms.lower()

@@ -2,6 +2,8 @@
 
 Your work context follows you.
 
+Public site: https://groksync.jonbailey.xyz/
+
 GrokSync is a **self-hosted, private board** that connects the machines you actually work on: desktop, laptop, phone, and coding agents. Sit down anywhere and see what you (or your agents) were just doing somewhere else.
 
 This repository is the **open idea plus a working board**. Self-host it. There is no public hosted account. Generic intro copy lives in `site/`.
@@ -28,7 +30,7 @@ It is not analytics. It is not a social feed. It is not a vendor cloud that read
 
 ## Not in this repo
 
-- Any personal operator URL or live private instance
+- Any private board URL or live private instance
 - Secrets, tokens, mailboxes, machine paths
 
 ## Quick start
@@ -53,6 +55,8 @@ or:
 npx wrangler pages deploy dist --project-name groksync
 ```
 
+`deploy.ps1` fills `dist`, then deploys the private board. The wrangler command expects that `dist` folder to exist already. The public intro in `site/` is a separate site: `site/deploy.ps1`.
+
 4. Put optional local state under `~/.groksync/` (see `scripts/example_state/`) and publish:
 
 ```bash
@@ -62,6 +66,21 @@ python3 scripts/publish_board.py
 ```
 
 Open the site, unlock, tap the device you are on.
+
+`GROKSYNC_DEVICE` may be `pc`, `mac`, `phone`, or `agent` (default `pc`). A publish stamps that device. It does not refresh the others.
+
+## Tests
+
+From the repo root:
+
+```bash
+python3 scripts/test_crypto.py
+python3 scripts/test_publish_board.py
+python3 scripts/test_packet_file.py
+node scripts/test_sync_engine.mjs
+```
+
+`test_crypto.py` needs the Python `cryptography` package.
 
 ## Privacy
 

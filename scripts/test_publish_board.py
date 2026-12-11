@@ -56,7 +56,7 @@ def test_build_redacts_home(tmp_path: Path | None = None) -> None:
             encoding="utf-8",
         )
         (state / "claims.json").write_text(
-            json.dumps([{"project": "app", "paths": [abs_cwd, "~/keep/me"]}]),
+            json.dumps([{"project": "app", "paths": [abs_cwd, "~/keep/me", "..\\secrets"]}]),
             encoding="utf-8",
         )
         old = os.environ.get("GROKSYNC_STATE_DIR")
@@ -76,11 +76,48 @@ def test_build_redacts_home(tmp_path: Path | None = None) -> None:
         assert "Users\\" not in cwd and "/Users/" not in cwd
         paths = board["claims"][0]["paths"]
         assert paths[1] == "~/keep/me"
+        assert "" not in paths
         assert not any(str(home) in p for p in paths)
+
+
+def test_snapshot_stamps_publisher_device() -> None:
+    example = Path(__file__).resolve().parent / "example_state"
+    old_state = os.environ.get("GROKSYNC_STATE_DIR")
+    old_device = os.environ.get("GROKSYNC_DEVICE")
+    os.environ["GROKSYNC_STATE_DIR"] = str(example)
+    pb.STATE = Path(example)
+    try:
+        os.environ.pop("GROKSYNC_DEVICE", None)
+        board = pb.build()
+        assert board["source_host"] == "pc"
+        assert set(board["devices"]) == {"pc"}
+        assert board["devices"]["pc"]["label"] == "PC"
+
+        os.environ["GROKSYNC_DEVICE"] = "phone"
+        board = pb.build()
+        assert board["source_host"] == "phone"
+        assert set(board["devices"]) == {"phone"}
+        assert board["devices"]["phone"]["label"] == "Phone"
+
+        os.environ["GROKSYNC_DEVICE"] = "iPhone"
+        board = pb.build()
+        assert board["source_host"] == "phone"
+        assert set(board["devices"]) == {"phone"}
+    finally:
+        if old_state is None:
+            os.environ.pop("GROKSYNC_STATE_DIR", None)
+        else:
+            os.environ["GROKSYNC_STATE_DIR"] = old_state
+        if old_device is None:
+            os.environ.pop("GROKSYNC_DEVICE", None)
+        else:
+            os.environ["GROKSYNC_DEVICE"] = old_device
+        pb.STATE = Path(os.environ.get("GROKSYNC_STATE_DIR") or (Path.home() / ".groksync"))
 
 
 if __name__ == "__main__":
     test_slug_idempotent()
     test_build_keeps_example_slugs()
     test_build_redacts_home()
+    test_snapshot_stamps_publisher_device()
     print("PUBLISH BOARD OK")
