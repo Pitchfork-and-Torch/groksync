@@ -58,6 +58,17 @@ export function normalizeDeviceId(raw) {
 }
 
 /**
+ * Home directories are not always at the root of the path: WSL mounts them at
+ * /mnt/c/Users/<name>, macOS external volumes at /Volumes/<vol>/Users/<name>,
+ * ostree hosts at /var/home/<name>. Drop everything through the first such segment.
+ */
+const HOME_SEGMENT = /^(?:.*?\/)?(?:Users|home)\/[^/]+(?:\/|$)/i;
+
+function stripHome(s) {
+  return s.replace(HOME_SEGMENT, "");
+}
+
+/**
  * Redact a path to a slug. Already-slugged ~/... values stay.
  * Absolute / home paths become ~/basename so the board never stores a home dir.
  */
@@ -73,7 +84,7 @@ export function slugPath(p) {
   }
   s = s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//, "");
   s = s.replace(/^([A-Za-z]:)?\/+/, "");
-  s = s.replace(/^(Users|home)\/[^/]+\/?/i, "");
+  s = stripHome(s);
   const parts = s.split("/").filter(Boolean);
   if (!parts.length) return "";
   const name = parts[parts.length - 1];
@@ -87,10 +98,12 @@ export function cleanFiles(files) {
   for (const f of files.slice(0, 12)) {
     let s = String(f || "").replace(/\\/g, "/").trim();
     if (!s || s.includes("..") || s.includes("\0")) continue;
-    s = s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//, "");
-    s = s.replace(/^([A-Za-z]:)?\/+/, "");
-    s = s.replace(/^(Users|home)\/[^/]+\/?/i, "");
-    if (!s || s.includes("..")) continue;
+    if (!s.startsWith("~/")) {
+      s = s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//, "");
+      s = s.replace(/^([A-Za-z]:)?\/+/, "");
+      s = stripHome(s);
+    }
+    if (!s) continue;
     out.push(s.slice(0, 180));
   }
   return out;
