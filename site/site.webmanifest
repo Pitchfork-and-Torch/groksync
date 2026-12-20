@@ -1,0 +1,14 @@
+{
+  "name": "GrokSync",
+  "short_name": "GrokSync",
+  "description": "Self-hosted private board so work context follows you across devices and agents.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#050b0f",
+  "theme_color": "#071016",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
