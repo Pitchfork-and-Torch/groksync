@@ -77,10 +77,11 @@ From the repo root:
 python3 scripts/test_crypto.py
 python3 scripts/test_publish_board.py
 python3 scripts/test_packet_file.py
+python3 scripts/test_site_meta.py
 node scripts/test_sync_engine.mjs
 ```
 
-`test_crypto.py` needs the Python `cryptography` package.
+`test_crypto.py` needs the Python `cryptography` package. `test_site_meta.py` checks the public site in `site/`: canonical URL, share card, linked files, the 404 page, and the response headers.
 
 ## Privacy
 

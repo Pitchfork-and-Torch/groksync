@@ -1,34 +1,74 @@
+# Headers for the public site. A rule that sets Cache-Control again first
+# detaches the site-wide value ("! Cache-Control") so only one value is sent.
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://hits.jonbailey.xyz; connect-src 'self' https://hits.jonbailey.xyz; font-src 'self'
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://hits.jonbailey.xyz https://static.cloudflareinsights.com; connect-src 'self' https://hits.jonbailey.xyz https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300
 
+/fonts/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/ascii/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
 /og.jpg
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 /og.png
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
-/llms.txt
-  Cache-Control: public, max-age=3600
+/tweet-card-1200x630.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
 
-/sitemap.xml
-  Cache-Control: public, max-age=3600
+/favicon.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
 
 /icon-512.png
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 /icon-192.png
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
-
 /apple-touch-icon.png
+  ! Cache-Control
   Cache-Control: public, max-age=86400
   Content-Type: image/png
 
+/site.webmanifest
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+  Content-Type: application/manifest+json
+
+/llms.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
 /VERSION
+  ! Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
   Content-Type: text/plain; charset=utf-8

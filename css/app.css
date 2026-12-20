@@ -149,6 +149,10 @@ input:focus-visible {
   backdrop-filter: blur(10px);
 }
 
+.wrap > .card {
+  margin-bottom: 16px;
+}
+
 .card h2 {
   margin: 0 0 12px;
   font-size: var(--text-h2);
@@ -260,6 +264,10 @@ input:focus-visible {
 
 .gate-card {
   width: min(420px, 100%);
+}
+
+.gate-card .sub {
+  margin-bottom: 18px;
 }
 
 .gate-card input[type="password"] {
