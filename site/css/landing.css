@@ -166,6 +166,7 @@ main:focus {
 .wordmark {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 10px;
   text-decoration: none;
   color: var(--fg);
@@ -902,6 +903,9 @@ summary:focus-visible {
   border-top: 1px solid var(--line);
 }
 .foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--muted);
   text-decoration: none;
 }
