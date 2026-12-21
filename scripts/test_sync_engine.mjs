@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   WRITE_API_PATHS,
   cleanContext,
+  cleanFiles,
   emptyBoard,
   mergeSnapshot,
   normalizeDeviceId,
@@ -25,6 +26,38 @@ function testSlug() {
   assert.equal(slugPath("../secrets"), "");
   assert.equal(slugPath(""), "");
   assert.equal(slugPath("~"), "~");
+}
+
+function testNestedHome() {
+  // Home dirs mounted below the root must not leak the account name.
+  assert.equal(slugPath("/mnt/c/Users/alice"), "");
+  assert.equal(slugPath("/mnt/c/Users/alice/proj"), "~/proj");
+  assert.equal(slugPath("/Volumes/Data/Users/alice"), "");
+  assert.equal(slugPath("/var/home/alice"), "");
+  const files = cleanFiles([
+    "/mnt/c/Users/alice/proj/a.js",
+    "/Volumes/Data/Users/alice/proj/b.js",
+    "/var/home/alice/proj/c.js",
+    "/mnt/c/Users/alice",
+    "C:\\Users\\alice\\proj\\d.js",
+    "~/src/home/pages/index.js",
+    "src/ok.js",
+  ]);
+  assert.deepEqual(files, [
+    "proj/a.js",
+    "proj/b.js",
+    "proj/c.js",
+    "proj/d.js",
+    "~/src/home/pages/index.js",
+    "src/ok.js",
+  ]);
+  const out = redactBoard({
+    updated_at: "t",
+    sessions: [{ id: "s", cwd: "/mnt/c/Users/alice" }],
+    claims: [{ project: "p", paths: ["/mnt/c/Users/alice/proj"] }],
+    context: { project: "p", files: ["/mnt/c/Users/alice/proj/a.js"] },
+  });
+  assert.equal(JSON.stringify(out).includes("alice"), false);
 }
 
 function testDevice() {
@@ -216,6 +249,7 @@ function testSessionCookie() {
 
 testSessionCookie();
 testSlug();
+testNestedHome();
 testDevice();
 testMergePreservesContext();
 testMergeIgnoresSnapshotContext();
